@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Zineb's Creation</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#fff5fb;
+color:#333;
+}
+
+/* INTRO */
+
+.intro{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:40px;
+background:linear-gradient(135deg,#ff8ad8,#b266ff,#ff66c4);
+background-size:400% 400%;
+animation:bgmove 10s ease infinite;
+color:white;
+}
+
+@keyframes bgmove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.intro-content{
+max-width:850px;
+}
+
+.intro-badge{
+background:rgba(255,255,255,0.2);
+padding:10px 20px;
+display:inline-block;
+border-radius:30px;
+margin-bottom:20px;
+font-weight:bold;
+backdrop-filter:blur(10px);
+}
+
+.intro h2{
+font-size:58px;
+margin-bottom:20px;
+}
+
+.intro p{
+font-size:20px;
+line-height:1.8;
+margin-bottom:25px;
+}
+
+.lang-btn{
+background:white;
+color:#d63384;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.lang-btn:hover{
+transform:scale(1.05);
+}
+
+/* HEADER */
+
+header{
+background:linear-gradient(135deg,#ff9ce3,#c77dff);
+padding:45px;
+text-align:center;
+color:white;
+}
+
+header h1{
+font-size:60px;
+margin-bottom:10px;
+}
+
+header p{
+font-size:22px;
+}
+
+/* NAV */
+
+nav{
+background:white;
+padding:15px;
+display:flex;
+justify-content:center;
+gap:30px;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav a{
+text-decoration:none;
+color:#d63384;
+font-weight:bold;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#8e44ff;
+}
+
+/* HERO */
+
+.hero{
+padding:70px 20px;
+text-align:center;
+}
+
+.hero h2{
+font-size:42px;
+color:#d63384;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:700px;
+margin:auto;
+font-size:18px;
+line-height:1.8;
+}
+
+/* MENU */
+
+.menu{
+padding:60px 40px;
+}
+
+.menu h2{
+text-align:center;
+font-size:42px;
+margin-bottom:40px;
+color:#d63384;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.1);
+transition:0.4s;
+cursor:pointer;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card-content h3{
+color:#d63384;
+margin-bottom:10px;
+font-size:25px;
+}
+
+.card-content p{
+line-height:1.7;
+}
+
+.price{
+margin-top:15px;
+font-size:24px;
+font-weight:bold;
+color:#8e44ff;
+}
+
+.click-text{
+margin-top:12px;
+font-size:14px;
+color:#ff4fa0;
+font-weight:bold;
+}
+
+.ingredients{
+display:none;
+margin-top:15px;
+background:#fff0fa;
+padding:15px;
+border-radius:15px;
+animation:fade 0.4s ease;
+}
+
+.ingredients h4{
+margin-bottom:10px;
+color:#d63384;
+}
+
+.ingredients li{
+margin-bottom:6px;
+}
+
+.card.active .ingredients{
+display:block;
+}
+
+@keyframes fade{
+from{
+opacity:0;
+transform:translateY(10px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* CONTACT */
+
+.contact{
+background:#ffe0f3;
+padding:60px 20px;
+text-align:center;
+}
+
+.contact h2{
+font-size:40px;
+color:#d63384;
+margin-bottom:20px;
+}
+
+.contact p{
+font-size:18px;
+margin-bottom:10px;
+}
+
+.btn{
+display:inline-block;
+margin-top:20px;
+padding:15px 30px;
+background:#d63384;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:bold;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#8e44ff;
+}
+
+/* FOOTER */
+
+footer{
+background:#d63384;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="intro">
+
+<div class="intro-content">
+
+<div class="intro-badge" id="badge">
+👩‍🍳 Cuisinière Zineb
+</div>
+
+<h2 id="title">
+Des saveurs faites avec ❤️
+</h2>
+
+<p id="intro-text">
+Découvrez des créations maison gourmandes préparées avec passion.
+</p>
+
+<button class="lang-btn" onclick="toggleLanguage()" id="langButton">
+FR → EN
+</button>
+
+</div>
+
+</section>
+
+<header>
+
+<h1>Zineb's Creation</h1>
+
+<p id="headerText">
+Quiches • Crêpes • Pancakes Maison
+</p>
+
+</header>
+
+<nav>
+<a href="#">Accueil</a>
+<a href="#menu">Menu</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero">
+
+<h2 id="heroTitle">
+Des créations gourmandes faites maison 💕
+</h2>
+
+<p id="heroText">
+Des recettes premium préparées avec amour et créativité.
+</p>
+
+</section>
+
+<section class="menu" id="menu">
+
+<h2 id="menuTitle">Notre Menu</h2>
+
+<div class="cards">
+
+<!-- QUICHE POULET -->
+
+<div class="card" onclick="toggleIngredients(this)">
+
+<img src="https://mrcuisto.com/assets/images/1772894863211-1a7nfui4.jpg">
+
+<div class="card-content">
+
+<h3>Quiche Poulet Épinard</h3>
+
+<p>Box de 3 pièces.</p>
+
+<div class="price">30 DH</div>
+
+<div class="click-text">
+✨ Cliquez pour voir les ingrédients
+</div>
+
+<div class="ingredients">
+
+<h4>Ingrédients :</h4>
+
+<ul>
+<li>Poulet mariné</li>
+<li>Épinards frais</li>
+<li>Mozzarella</li>
+<li>Crème fraîche</li>
+</ul>
+
+</div>
+
+</div>
+</div>
+
+<!-- QUICHE CREVETTE -->
+
+<div class="card" onclick="toggleIngredients(this)">
+
+<img src="https://recettes.newsgeet.com/wp-content/uploads/2026/02/Tarte-aux-Crevettes-de-Floride-Cremeuse-Gourmande-et-IrresistibleFDF-768x640.jpg">
+
+<div class="card-content">
+
+<h3>Quiche Crevette Sauce Blanche</h3>
+
+<p>Box de 4 pièces.</p>
+
+<div class="price">40 DH</div>
+
+<div class="click-text">
+✨ Cliquez pour voir les ingrédients
+</div>
+
+<div class="ingredients">
+
+<h4>Ingrédients :</h4>
+
+<ul>
+<li>Crevettes fraîches</li>
+<li>Sauce blanche maison</li>
+<li>Fromage fondant</li>
+</ul>
+
+</div>
+
+</div>
+</div>
+
+<!-- QUICHE THON -->
+
+<div class="card" onclick="toggleIngredients(this)">
+
+<img src="https://api-prod-fam.mangerbouger.fr/storage/recettes/quiche-thon-epinards-et-salade.jpg">
+
+<div class="card-content">
+
+<h3>Quiche Thon Épinard</h3>
+
+<p>Box de 4 pièces.</p>
+
+<div class="price">30 DH</div>
+
+<div class="click-text">
+✨ Cliquez pour voir les ingrédients
+</div>
+
+<div class="ingredients">
+
+<h4>Ingrédients :</h4>
+
+<ul>
+<li>Thon</li>
+<li>Épinards</li>
+<li>Fromage</li>
+</ul>
+
+</div>
+
+</div>
+</div>
+
+<!-- CREPE KUNAFA -->
+
+<div class="card" onclick="toggleIngredients(this)">
+
+<img src="https://room21coffee.com/wp-content/uploads/elementor/thumbs/WhatsApp-Image-2024-04-26-at-22.49.03-qnaiejeptkgxtiuvqf81tr7e3ckigjcs7lrw7vt4so.jpeg">
+
+<div class="card-content">
+
+<h3>Crêpe Kunafa Pistache</h3>
+
+<p>Crêpe premium ultra gourmande.</p>
+
+<div class="price">45 DH</div>
+
+<div class="click-text">
+✨ Cliquez pour voir les ingrédients
+</div>
+
+<div class="ingredients">
+
+<h4>Ingrédients :</h4>
+
+<ul>
+<li>Kunafa croustillante</li>
+<li>Crème pistache</li>
+<li>Pistaches grillées</li>
+</ul>
+
+</div>
+
+</div>
+</div>
+
+<!-- CREPE NUTELLA -->
+
+<div class="card" onclick="toggleIngredients(this)">
+
+<img src="data:image/jpeg;base64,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">
+
+<div class="card-content">
+
+<h3>Crêpe Nutella Marocaine</h3>
+
+<p>
+Délicieuse crêpe marocaine fondante
+avec amlou et sauce Nutella.
+</p>
+
+<div class="price">50 DH</div>
+
+<div class="click-text">
+✨ Cliquez pour voir les ingrédients
+</div>
+
+<div class="ingredients">
+
+<h4>Ingrédients :</h4>
+
+<ul>
+<li>Amlou</li>
+<li>Sauce Nutella</li>
+</ul>
+
+</div>
+
+</div>
+</div>
+
+<!-- PANCAKE -->
+
+<div class="card" onclick="toggleIngredients(this)">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZu0vfti-WnTt6f3tBykB1TXXozA4q0Bud8g&s" alt="Pancake Nutella Kinder">
+
+<div class="card-content">
+
+<h3>Pancake Nutella Kinder</h3>
+
+<p>
+Pancakes ultra gourmands
+avec Nutella et Kinder Bueno.
+</p>
+
+<div class="price">50 DH</div>
+
+<div class="click-text">
+✨ Cliquez pour voir les ingrédients
+</div>
+
+<div class="ingredients">
+
+<h4>Ingrédients :</h4>
+
+<ul>
+<li>Sauce Nutella</li>
+<li>Kinder Bueno</li>
+</ul>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact" id="contact">
+
+<h2 id="contactTitle">
+Commander Maintenant
+</h2>
+
+<p>📍 Fès, Maroc</p>
+
+<p>📞 +212 6 XX XX XX XX</p>
+
+<p id="timeText">
+🕒 Ouvert tous les jours de 10h à 22h
+</p>
+
+<a class="btn" href="https://wa.me/212600000000">
+Commander sur WhatsApp
+</a>
+
+</section>
+
+<footer>
+© 2026 Zineb's Creation
+</footer>
+
+<script>
+
+function toggleIngredients(card){
+card.classList.toggle("active");
+}
+
+let french=true;
+
+function toggleLanguage(){
+
+french=!french;
+
+if(french){
+
+document.getElementById("badge").innerHTML="👩‍🍳 Cuisinière Zineb";
+document.getElementById("title").innerHTML="Des saveurs faites avec ❤️";
+document.getElementById("intro-text").innerHTML=
+"Découvrez des créations maison gourmandes préparées avec passion.";
+document.getElementById("langButton").innerHTML="FR → EN";
+document.getElementById("heroTitle").innerHTML=
+"Des créations gourmandes faites maison 💕";
+document.getElementById("heroText").innerHTML=
+"Des recettes premium préparées avec amour et créativité.";
+document.getElementById("menuTitle").innerHTML="Notre Menu";
+document.getElementById("contactTitle").innerHTML="Commander Maintenant";
+document.getElementById("timeText").innerHTML=
+"🕒 Ouvert tous les jours de 10h à 22h";
+
+}else{
+
+document.getElementById("badge").innerHTML="👩‍🍳 Chef Zineb";
+document.getElementById("title").innerHTML="Homemade flavors made with ❤️";
+document.getElementById("intro-text").innerHTML=
+"Discover homemade gourmet creations prepared with passion.";
+document.getElementById("langButton").innerHTML="EN → FR";
+document.getElementById("heroTitle").innerHTML=
+"Homemade gourmet creations 💕";
+document.getElementById("heroText").innerHTML=
+"Premium recipes prepared with love and creativity.";
+document.getElementById("menuTitle").innerHTML="Our Menu";
+document.getElementById("contactTitle").innerHTML="Order Now";
+document.getElementById("timeText").innerHTML=
+"🕒 Open every day from 10am to 10pm";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
